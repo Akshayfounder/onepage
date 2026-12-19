@@ -189,7 +189,13 @@ Name one plant hormone that promotes ripening. | Ethylene.</textarea>
 
   var demo = new URLSearchParams(location.search).get("demo");
   render();
-  if(demo){ /* rendered on load for capture */ }
+  if(demo === "sheet"){
+    var s = document.getElementById("sheet");
+    window.scrollTo(0, s.getBoundingClientRect().top + window.pageYOffset - 8);
+  }
+  if(demo === "print"){
+    document.body.classList.add("print-preview");
+  }
 })();
 </script>
 </body>
